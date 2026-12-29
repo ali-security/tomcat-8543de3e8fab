@@ -149,7 +149,7 @@ public class WsHttpUpgradeHandler implements InternalHttpUpgradeHandler {
                 closeSessionAfterError(new CloseReason(CloseCodes.CLOSED_ABNORMALLY, throwable.getMessage()));
                 throw new IllegalArgumentException(throwable);
             }
-            webSocketContainer.registerSession(serverEndpointConfig.getPath(), wsSession);
+            webSocketContainer.registerSession(serverEndpointConfig.getPath(), wsSession, session);
         } catch (DeploymentException e) {
             throw new IllegalArgumentException(e);
         } catch (RuntimeException e) {
